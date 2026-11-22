@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Laptop Gaming </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        header, footer {
+            background: #1e293b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        section, .hero {
+            padding: 40px 8%;
+        }
+
+        .hero, .product {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #dbeafe;
+        }
+
+        .hero div, .product div {
+            flex: 1;
+        }
+
+        img {
+            width: 40%;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .features, .reviews {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card, .review {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .price {
+            color: red;
+            font-size: 25px;
+            margin: 15px 0;
+        }
+
+        .contact {
+            background: #1e40af;
+            color: white;
+            text-align: center;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        @media(max-width: 768px) {
+            .hero, .product {
+                flex-direction: column;
+            }
+
+            img {
+                width: 100%;
+            }
+
+            .features, .reviews {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h2> Laptop Gaming</h2>
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#features">Tính năng</a>
+            <a href="#product">Sản phẩm</a>
+            <a href="#reviews">Đánh giá</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <div>
+            <h1>Laptop Gaming Pro</h1>
+            <p>Laptop cấu hình mạnh, thiết kế đẹp,
+            phù hợp chơi game và học tập.</p>
+            <br>
+            <a href="#product" class="btn">Khám phá ngay</a>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800">
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <h2 align="center">Tính năng nổi bật</h2>
+        <div class="features">
+            <div class="card">
+                <h3>⚡ Hiệu năng cao</h3>
+                <p>Chạy ứng dụng mượt mà.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎮 Gaming</h3>
+                <p>Chơi game ổn định.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔋 Pin tốt</h3>
+                <p>Đáp ứng nhu cầu sử dụng.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="product" id="product">
+        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800">
+
+        <div>
+            <h2>Laptop Gaming Pro</h2>
+            <p>Thiết kế hiện đại, cấu hình mạnh mẽ.</p>
+            <div class="price">19.990.000đ</div>
+            <a href="#contact" class="btn">Mua ngay</a>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+        <h2 align="center">Đánh giá khách hàng</h2>
+
+        <div class="reviews">
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Máy chạy rất nhanh.</p>
+                <b>Nguyễn Văn An</b>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Thiết kế rất đẹp.</p>
+                <b>Trần Văn Nam</b>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Giá cả hợp lý.</p>
+                <b>Lê Thị Hoa</b>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2>Đăng ký tư vấn</h2>
+        <p>Nhập thông tin của bạn</p>
+
+        <br>
+
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name"
+                placeholder="Họ và tên" required>
+
+            <input type="tel" id="phone"
+                placeholder="Số điện thoại" required>
+
+            <input type="email" id="email"
+                placeholder="Email" required>
+
+            <button class="btn" type="submit">Gửi thông tin</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Laptop Pro</p>
+        <p>Hotline: 0988 123 456</p>
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let email = document.getElementById("email").value;
+
+            alert("Đăng ký thành công!\n" +
+                  "Họ tên: " + name +
+                  "\nĐiện thoại: " + phone +
+                  "\nEmail: " + email);
+
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>
