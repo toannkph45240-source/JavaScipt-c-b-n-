@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 06 TOAN COFFEE </title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: brown;
+        }
+        .sanpham {
+            display: inline-block;
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        img {
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+        }
+        button {
+            padding: 8px 12px;
+            background: brown;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+        #thongBao {
+            color: green;
+            font-weight: bold;
+        }
+        .giohang {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+     <h1>TOAN COFFEE</h1>
+
+    <h2>Tìm kiếm sản phẩm</h2>
+    <input type="text" id="timKiem"
+        placeholder="Nhập tên cà phê..."
+        oninput="timSanPham()">
+
+    <p id="thongBao"></p>
+
+    <h2>Sản phẩm</h2>
+    <div id="sanPham"></div>
+
+    <div class="giohang">
+        <h2>Giỏ hàng (<span id="soLuong">0</span>)</h2>
+
+        <div id="gioHang"></div>
+
+        <h3>Tổng tiền: <span id="tongTien">0</span>đ</h3>
+
+        <button onclick="thanhToan()">Thanh toán</button>
+    </div>
+
+    <script>
+        // Danh sách sản phẩm
+        let products = [
+            {
+                id: 1,
+                name: "Cà phê Arabica",
+                price: 120000,
+                image: "./img/anhCoffe1.webp"
+            },
+            {
+                id: 2,
+                name: "Cà phê Robusta",
+                price: 90000,
+                image: "./img/anhCoffe2.webp"
+            },
+            {
+                id: 3,
+                name: "Cà phê xanh",
+                price: 180000,
+                image: "./img/anhCoffe3.webp"
+            }
+        ];
+        let cart = [];
+
+        // Hiển thị sản phẩm
+        function hienThiSanPham(list = products) {
+            let html = "";
+            list.forEach(function(p) {
+                html += `
+                    <div class="sanpham">
+                        <img src="${p.image}">
+                        <h3>${p.name}</h3>
+                        <p>${p.price.toLocaleString("vi-VN")}đ</p>
+                        <button onclick="themGioHang(${p.id})">
+                            Thêm giỏ hàng
+                        </button>
+                    </div>
+                `;
+            });
+            document.getElementById("sanPham").innerHTML = html;
+        }
+
+        // Tìm kiếm sản phẩm
+        function timSanPham() {
+            let keyword = document.getElementById("timKiem").value.toLowerCase();
+            let result = products.filter(function(p) {
+                return p.name.toLowerCase().includes(keyword);
+            });
+            hienThiSanPham(result);
+        }
+
+        // Thêm vào giỏ hàng
+        function themGioHang(id) {
+            let product = products.find(p => p.id == id);
+            let item = cart.find(p => p.id == id);
+
+            if (item) {
+                item.quantity++;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+
+            document.getElementById("thongBao").innerHTML =
+                "Đã thêm " + product.name + " vào giỏ hàng!";
+            hienThiGioHang();
+        }
+        // Hiển thị giỏ hàng
+        function hienThiGioHang() {
+            let html = "";
+            let total = 0;
+            let count = 0;
+
+            cart.forEach(function(p) {
+                let money = p.price * p.quantity;
+                total += money;
+                count += p.quantity;
+                html += `
+                    <p>
+                        ${p.name} -
+                        ${p.price.toLocaleString("vi-VN")}đ
+
+                        <button onclick="doiSoLuong(${p.id}, -1)">-</button>
+
+                        ${p.quantity}
+
+                        <button onclick="doiSoLuong(${p.id}, 1)">+</button>
+
+                        Thành tiền: ${money.toLocaleString("vi-VN")}đ
+
+                        <button onclick="xoaSanPham(${p.id})">Xóa</button>
+                    </p>
+                `;
+            });
+            document.getElementById("gioHang").innerHTML = html;
+            document.getElementById("tongTien").innerHTML =
+                total.toLocaleString("vi-VN");
+            document.getElementById("soLuong").innerHTML = count;
+        }
+
+        // Tăng giảm số lượng
+        function doiSoLuong(id, number) {
+            let item = cart.find(p => p.id == id);
+            item.quantity += number;
+
+            if (item.quantity <= 0) {
+                xoaSanPham(id);
+            } else {
+                hienThiGioHang();
+            }
+        }
+
+        // Xóa sản phẩm
+        function xoaSanPham(id) {
+            cart = cart.filter(p => p.id != id);
+            hienThiGioHang();
+        }
+
+        // Thanh toán
+        function thanhToan() {
+            if (cart.length == 0) {
+                alert("Giỏ hàng đang trống!");
+                return;
+            }
+            alert("Đặt hàng thành công! Cảm ơn bạn đã mua hàng.");
+            cart = [];
+            hienThiGioHang();
+            document.getElementById("thongBao").innerHTML =
+                "Cảm ơn bạn đã mua hàng tại TOAN COFFEE!";
+        }
+        // Chạy khi mở website
+        hienThiSanPham();
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 03 Like - Trái tim </title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .product {
+            width: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+        .like {
+            font-size: 25px;
+            color: gray;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+        .active {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Danh sách sản phẩm</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="img/anhCoffe1.webp" alt="Cà phê Arabica">
+            <h3>Cà phê Arabica</h3>
+            <p>120.000đ</p>
+            <button class="like">♡</button>
+        </div>
+
+        <div class="product">
+            <img src="img/anhCoffe2.webp" alt="Cà phê Robusta">
+            <h3>Cà phê Robusta</h3>
+            <p>90.000đ</p>
+            <button class="like">♡</button>
+        </div>
+
+        <div class="product">
+            <img src="img/anhCoffe3.webp" alt="Cà phê xanh">
+            <h3>Cà phê xanh</h3>
+            <p>180.000đ</p>
+            <button class="like">♡</button>
+        </div>
+    </div>
+
+    <script>
+        // Lấy tất cả nút trái tim
+        let likes = document.querySelectorAll(".like");
+
+        // Xử lý sự kiện click
+        likes.forEach(function(button) {
+            button.onclick = function() {
+
+                button.classList.toggle("active");
+
+                if (button.classList.contains("active")) {
+                    button.innerHTML = "♥";
+                } else {
+                    button.innerHTML = "♡";
+                }
+            };
+        });
+    </script>
+    
+</body>
+</html>

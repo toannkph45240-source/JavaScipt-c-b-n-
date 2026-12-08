@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 02 - Đồng hồ Đếm ngược </title>
+</head>
+<body>
+    <h2>ĐỒNG HỒ ĐẾM NGƯỢC</h2>
+
+    <h1 id="time">00 : 00 : 00 : 00</h1>
+
+    <script>
+        // Thời gian ban đầu: 2 ngày 20 giờ 15 phút 27 giây
+        let time = 2 * 86400 + 20 * 3600 + 15 * 60 + 27;
+
+        setInterval(function() {
+            
+            let days = Math.floor(time / 86400);
+            let hours = Math.floor((time % 86400) / 3600);
+            let minutes = Math.floor((time % 3600) / 60);
+            let seconds = time % 60;
+
+            document.getElementById("time").innerHTML =
+                days + " : " + hours + " : " + minutes + " : " + seconds;
+
+            if (time > 0) {
+                time--;
+            }
+
+        }, 1000);
+    </script>
+    
+</body>
+</html>
