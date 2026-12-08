@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 05- RenDer DOM từ mảng JSon </title>
+      <style>
+        .products {
+            display: flex;
+            gap: 20px;
+        }
+        .product {
+            border: 1px solid gray;
+            padding: 15px;
+            width: 180px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Danh sách sản phẩm</h2>
+    <div id="products" class="products"></div>
+
+    <script>
+        // Mảng JSON sản phẩm Lab 4
+        const products = [
+            { id: 1, name: "iPhone 15", price: 25000000 },
+            { id: 2, name: "Samsung S25", price: 22000000 },
+            { id: 3, name: "Xiaomi 15", price: 18000000 },
+            { id: 4, name: "Oppo Reno 12", price: 12000000 }
+        ];
+
+        // Template hiển thị sản phẩm
+        function hienThi() {
+            let html = "";
+
+            products.forEach(function(p) {
+                html += `
+                    <div class="product">
+                        <h3>${p.name}</h3>
+                        <p>Mã: ${p.id}</p>
+                        <p>Giá: ${p.price.toLocaleString("vi-VN")}đ</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById("products").innerHTML = html;
+        }
+        hienThi();
+    </script>
+
+</body>
+</html>

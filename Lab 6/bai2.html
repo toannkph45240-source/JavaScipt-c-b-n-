@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 02- Đồng hồ đếm ngược Khuyến mãi </title>
+</head>
+<body>
+    <h2>BIG SALE - ENDS IN</h2>
+
+    <h1 id="countdown"></h1>
+
+    <script>
+        // Thời gian đếm ngược
+        let time = 2 * 24 * 60 * 60 + 20 * 60 * 60 + 15 * 60 + 27;
+
+        function countdown() {
+            let days = Math.floor(time / 86400);
+            let hours = Math.floor(time % 86400 / 3600);
+            let minutes = Math.floor(time % 3600 / 60);
+            let seconds = time % 60;
+
+            document.getElementById("countdown").innerHTML =
+                days + " DAYS : " +
+                hours + " HOURS : " +
+                minutes + " MINUTES : " +
+                seconds + " SECONDS";
+
+            if (time > 0) {
+                time--;
+            }
+        }
+        countdown();
+        setInterval(countdown, 1000);
+    </script>
+    
+</body>
+</html>

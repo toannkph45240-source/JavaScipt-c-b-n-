@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bai 04- Giỏ hàng</title>
+
+     <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .products {
+            display: flex;
+            gap: 20px;
+        }
+        .product {
+            border: 1px solid gray;
+            padding: 15px;
+            text-align: center;
+            width: 180px;
+        }
+        img {
+            width: 150px;
+            height: 100px;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        #cart {
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+      <h2>Danh sách sản phẩm</h2>
+    <div id="products" class="products"></div>
+
+    <div id="cart">
+        <h2>Giỏ hàng của bạn</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="cartList"></tbody>
+        </table>
+
+        <h3 id="total"></h3>
+    </div>
+
+    <script>
+        // Mảng sản phẩm
+        const products = [
+            { name: "Cà phê Arabica", price: 120000, imgUrl: "Arabica.jpg" },
+            { name: "Cà phê Robusta", price: 90000, imgUrl: "Robusta.jpg" },
+            { name: "Cà phê xanh", price: 180000, imgUrl: "Green.jpg" }
+        ];
+
+        // Mảng Giỏ Hàng 
+        let cart = [];
+
+        // Hiển thị sản phẩm
+        function hienThiSanPham() {
+            let html = "";
+
+            products.forEach(function(p, i) {
+                html += `
+                    <div class="product">
+                        <img src="${p.imgUrl}">
+                        <h3>${p.name}</h3>
+                        <p>${p.price.toLocaleString("vi-VN")}đ</p>
+                        <button onclick="themGioHang(${i})">
+                            Thêm giỏ hàng
+                        </button>
+                    </div>
+                `;
+            });
+
+            document.getElementById("products").innerHTML = html;
+        }
+        // Thêm vào giỏ hàng
+        function themGioHang(i) {
+            let found = false;
+
+            for (let j = 0; j < cart.length; j++) {
+                if (cart[j].name == products[i].name) {
+                    cart[j].quantity++;
+                    found = true;
+                }
+            }
+            if (found == false) {
+                cart.push({
+                    name: products[i].name,
+                    price: products[i].price,
+                    quantity: 1
+                });
+            }
+            hienThiGioHang();
+        }
+        // Hiển thị giỏ hàng
+        function hienThiGioHang() {
+            let html = "";
+            let total = 0;
+
+            cart.forEach(function(p, i) {
+                let thanhtien = p.price * p.quantity;
+                total += thanhtien;
+
+                html += `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>${p.price.toLocaleString("vi-VN")}đ</td>
+                        <td>
+                            <button onclick="thayDoi(${i}, -1)">-</button>
+                            ${p.quantity}
+                            <button onclick="thayDoi(${i}, 1)">+</button>
+                        </td>
+                        <td>${thanhtien.toLocaleString("vi-VN")}đ</td>
+                        <td>
+                            <button onclick="xoaSanPham(${i})">Xóa</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById("cartList").innerHTML = html;
+
+            document.getElementById("total").innerHTML =
+                "Tổng tiền: " + total.toLocaleString("vi-VN") + "đ";
+        }
+
+        // Tăng giảm số lượng
+        function thayDoi(i, soLuong) {
+            cart[i].quantity += soLuong;
+
+            if (cart[i].quantity <= 0) {
+                cart.splice(i, 1);
+            }
+            hienThiGioHang();
+        }
+        // Xóa sản phẩm
+        function xoaSanPham(i) {
+            cart.splice(i, 1);
+            hienThiGioHang();
+        }
+        // Chạy chương trình
+        hienThiSanPham();
+        hienThiGioHang();
+    </script>
+
+</body>
+</html>

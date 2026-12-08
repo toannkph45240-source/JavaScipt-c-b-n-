@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 06-Xây dựng Class/Model </title>
+</head>
+<body>
+    <h2>Quản lý sản phẩm</h2>
+    <div id="result"></div>
+
+    <script>
+        // Tạo class sản phẩm
+        class Product {
+            constructor(id, name, price, quantity) {
+                this.id = id;
+                this.name = name;
+                this.price = price;
+                this.quantity = quantity;
+            }
+            // Tính tổng tiền
+            thanhTien() {
+                return this.price * this.quantity;
+            }
+            // Hiển thị sản phẩm
+            hienThi() {
+                return `
+                    <p>Mã: ${this.id}</p>
+                    <p>Tên: ${this.name}</p>
+                    <p>Giá: ${this.price.toLocaleString("vi-VN")}đ</p>
+                    <p>Số lượng: ${this.quantity}</p>
+                    <p>Thành tiền: ${this.thanhTien().toLocaleString("vi-VN")}đ</p>
+                    <hr>
+                `;
+            }
+        }
+        // Tạo đối tượng sản phẩm
+        const p1 = new Product(1, "iPhone 15", 25000000, 2);
+        const p2 = new Product(2, "Samsung S25", 22000000, 1);
+
+        // Hiển thị sản phẩm
+        document.getElementById("result").innerHTML =
+            p1.hienThi() + p2.hienThi();
+    </script>
+    
+</body>
+</html>

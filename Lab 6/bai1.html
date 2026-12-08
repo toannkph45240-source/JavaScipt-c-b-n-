@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bai 01-Thông tin Sinh Vien </title>
+</head>
+<body>
+    <button onclick=" openStudentInfo()"> Xem thông tin  </button>
+
+    <script>
+function openStudentInfo() {
+    const width = 600;
+    const height = 400;
+
+    const left = (screen.width - width) / 2;
+    const top = (screen.height - height) / 2;
+
+    const studentWindow = window.open(
+        "",
+        "StudentInfo",
+        `width=${width},height=${height},top=${top},left=${left}`
+    );
+
+    studentWindow.document.write(`
+        <h2>THÔNG TIN SINH VIÊN</h2>
+        <p>MSSV: PH69885</p>
+        <p>Họ tên: Nguyễn Khánh Toàn</p>
+        <p>Ngành: Công nghệ thông tin</p>
+        <p>Trường: FPT Polytechnic</p>
+    `);
+
+    studentWindow.document.close();
+}
+</script>
+
+
+</body>
+</html>
