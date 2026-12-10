@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Giỏ hàng LocalStorage </title>
+     <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        .product {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            display: inline-block;
+            width: 180px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #cart {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh sách sản phẩm</h1>
+
+    <div class="product">
+        <h3>iPhone 15</h3>
+        <p>Giá: 25000000đ</p>
+        <button onclick="addCart(1)">Thêm giỏ hàng</button>
+    </div>
+
+    <div class="product">
+        <h3>Samsung S25</h3>
+        <p>Giá: 22000000đ</p>
+        <button onclick="addCart(2)">Thêm giỏ hàng</button>
+    </div>
+
+    <div class="product">
+        <h3>Xiaomi 15</h3>
+        <p>Giá: 18000000đ</p>
+        <button onclick="addCart(3)">Thêm giỏ hàng</button>
+    </div>
+
+    <h2>Giỏ hàng</h2>
+    <div id="cart"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "iPhone 15", price: 25000000 },
+            { id: 2, name: "Samsung S25", price: 22000000 },
+            { id: 3, name: "Xiaomi 15", price: 18000000 }
+        ];
+
+        // Lấy giỏ hàng từ LocalStorage
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Thêm sản phẩm
+        function addCart(id) {
+            let product = products.find(p => p.id === id);
+            let item = cart.find(p => p.id === id);
+
+            if (item) {
+                item.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            saveCart();
+        }
+        // Lưu giỏ hàng
+        function saveCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showCart();
+        }
+        // Hiển thị giỏ hàng
+        function showCart() {
+            let html = "";
+            let total = 0;
+
+            cart.forEach(item => {
+                html += `
+                    <p>
+                        ${item.name} -
+                        ${item.price.toLocaleString()}đ -
+                        Số lượng: ${item.quantity}
+                        <button onclick="removeCart(${item.id})">
+                            Xóa
+                        </button>
+                    </p>
+                `;
+
+                total += item.price * item.quantity;
+            });
+            html += `<h3>Tổng tiền: ${total.toLocaleString()}đ</h3>`;
+
+            document.getElementById("cart").innerHTML = html;
+        }
+        // Xóa sản phẩm
+        function removeCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+        }
+        // Hiển thị khi mở trang
+        showCart();
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> WEBSITE BÁN HÀNG </title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        .product {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            display: inline-block;
+            width: 200px;
+        }
+        button {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input {
+            padding: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>WEBSITE BÁN HÀNG</h1>
+    <!-- Tìm kiếm -->
+    <h2>Tìm kiếm sản phẩm</h2>
+    <input type="text" id="search" placeholder="Nhập tên sản phẩm">
+
+    <h2>Danh sách sản phẩm</h2>
+    <div id="products"></div>
+
+    <h2>Sản phẩm yêu thích</h2>
+    <div id="favorites"></div>
+
+    <h2>Đánh giá sản phẩm</h2>
+
+    <select id="productName">
+        <option value="iPhone 15">iPhone 15</option>
+        <option value="Samsung S25">Samsung S25</option>
+        <option value="Xiaomi 15">Xiaomi 15</option>
+    </select>
+    <br>
+    <select id="rating">
+        <option value="5">5 sao</option>
+        <option value="4">4 sao</option>
+        <option value="3">3 sao</option>
+        <option value="2">2 sao</option>
+        <option value="1">1 sao</option>
+    </select>
+    <br>
+    <input type="text" id="comment" placeholder="Nhập nhận xét">
+    <button onclick="addReview()">Gửi đánh giá</button>
+    <div id="reviews"></div>
+    <script>
+        const products = [
+            { id: 1, name: "iPhone 15", price: 25000000 },
+            { id: 2, name: "Samsung S25", price: 22000000 },
+            { id: 3, name: "Xiaomi 15", price: 18000000 }
+        ];
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+        // Hiển thị sản phẩm
+        function showProducts(data) {
+            let html = "";
+            data.forEach(p => {
+                html += `
+                    <div class="product">
+                        <h3>${p.name}</h3>
+                        <p>Giá: ${p.price.toLocaleString()}đ</p>
+                        <button onclick="addFavorite(${p.id})">
+                            Yêu thích
+                        </button>
+                    </div>
+                `;
+            });
+            document.getElementById("products").innerHTML =
+                html || "Không tìm thấy sản phẩm";
+        }
+        // Tìm kiếm sản phẩm
+        document.getElementById("search").addEventListener("input", function() {
+            let keyword = this.value.toLowerCase();
+            let result = products.filter(p =>
+                p.name.toLowerCase().includes(keyword)
+            );
+            showProducts(result);
+        });
+        // Thêm sản phẩm yêu thích
+        function addFavorite(id) {
+            if (!favorites.includes(id)) {
+                favorites.push(id);
+            }
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+            showFavorites();
+        }
+        // Hiển thị sản phẩm yêu thích
+        function showFavorites() {
+            let html = "";
+            favorites.forEach(id => {
+                let p = products.find(item => item.id === id);
+                if (p) {
+                    html += `
+                        <p>
+                            ${p.name}
+                            <button onclick="removeFavorite(${id})">
+                                Xóa
+                            </button>
+                        </p>
+                    `;
+                }
+            });
+            document.getElementById("favorites").innerHTML =
+                html || "Chưa có sản phẩm yêu thích";
+        }
+        // Xóa yêu thích
+        function removeFavorite(id) {
+            favorites = favorites.filter(item => item !== id);
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+            showFavorites();
+        }
+        // Thêm đánh giá
+        function addReview() {
+            let name = document.getElementById("productName").value;
+            let rating = document.getElementById("rating").value;
+            let comment = document.getElementById("comment").value.trim();
+
+            if (comment === "") {
+                alert("Vui lòng nhập nhận xét!");
+                return;
+            }
+            reviews.push({
+                name: name,
+                rating: rating,
+                comment: comment
+            });
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+            document.getElementById("comment").value = "";
+            showReviews();
+        }
+        // Hiển thị đánh giá
+        function showReviews() {
+            let html = "";
+            reviews.forEach(r => {
+                html += `
+                    <p>
+                        <b>${r.name}</b> -
+                        ${r.rating} sao -
+                        ${r.comment}
+                    </p>
+                `;
+            });
+            document.getElementById("reviews").innerHTML =
+                html || "Chưa có đánh giá";
+        }
+        // Chạy khi mở trang
+        showProducts(products);
+        showFavorites();
+        showReviews();
+    </script>
+    
+</body>
+</html>
